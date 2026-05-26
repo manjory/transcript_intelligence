@@ -1,0 +1,9 @@
+# Core pipeline dependencies — required to run anything.
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+
+# Optional — only needed if running with the real LLM classifier
+# (the pipeline ships with a deterministic mock fallback). Uncomment
+# to enable LLM-based trigger refinement.
+# anthropic>=0.40

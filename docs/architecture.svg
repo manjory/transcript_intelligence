@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 880" font-family="Helvetica, Arial, sans-serif">
+  <!-- Grid background like the whiteboard style -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d8e6f0" stroke-width="0.5"/>
+    </pattern>
+    <pattern id="majorGrid" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#c0d5e6" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerUnits="strokeWidth" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#222"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="880" fill="#f5fbff"/>
+  <rect width="1500" height="880" fill="url(#grid)"/>
+  <rect width="1500" height="880" fill="url(#majorGrid)"/>
+
+  <!-- Style defaults -->
+  <style>
+    .box     { fill: white; stroke: #222; stroke-width: 1.5; }
+    .client  { fill: white; stroke: #222; stroke-width: 1.5; rx: 14; ry: 14; }
+    .ds      { fill: white; stroke: #222; stroke-width: 1.5; }
+    .arrow   { stroke: #222; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .arrow-dashed { stroke: #444; stroke-width: 1.2; fill: none;
+                    stroke-dasharray: 4 3; marker-end: url(#arrow); }
+    .label   { font-size: 14px; fill: #111; text-anchor: middle; }
+    .sublabel{ font-size: 11px; fill: #555; text-anchor: middle; font-style: italic; }
+    .caption { font-size: 11px; fill: #444; text-anchor: middle; }
+    .title   { font-size: 16px; font-weight: bold; fill: #111; }
+  </style>
+
+  <!-- ====================================================================
+       INPUT (left, like the HTTP Client box in Rainbow)
+       ==================================================================== -->
+  <g>
+    <rect class="client" x="40" y="380" width="180" height="100"/>
+    <text class="label" x="130" y="420" font-weight="bold">Dataset</text>
+    <text class="label" x="130" y="442">100 meeting</text>
+    <text class="label" x="130" y="460">folders</text>
+  </g>
+  <text class="caption" x="130" y="500">6 JSON files each:</text>
+  <text class="caption" x="130" y="516">meeting-info, summary,</text>
+  <text class="caption" x="130" y="532">transcript, speakers,</text>
+  <text class="caption" x="130" y="548">speaker-meta, events</text>
+
+  <!-- ====================================================================
+       ENTRY POINT (analogous to API layer in Rainbow)
+       ==================================================================== -->
+  <g>
+    <rect class="box" x="290" y="395" width="180" height="70"/>
+    <text class="label" x="380" y="425" font-weight="bold">pipeline.py</text>
+    <text class="sublabel" x="380" y="445">orchestrator</text>
+  </g>
+
+  <!-- arrow: Dataset -> pipeline -->
+  <line class="arrow" x1="220" y1="430" x2="290" y2="430"/>
+
+  <!-- ====================================================================
+       STAGE 1: LOAD  (first "service layer" column)
+       ==================================================================== -->
+  <g>
+    <rect class="box" x="540" y="240" width="200" height="80"/>
+    <text class="label" x="640" y="270" font-weight="bold">loader.py</text>
+    <text class="sublabel" x="640" y="290">load 100 folders</text>
+    <text class="sublabel" x="640" y="307">→ raw DataFrame</text>
+  </g>
+
+  <!-- ====================================================================
+       STAGE 2: ENRICH
+       ==================================================================== -->
+  <g>
+    <rect class="box" x="540" y="365" width="200" height="80"/>
+    <text class="label" x="640" y="395" font-weight="bold">enrich.py</text>
+    <text class="sublabel" x="640" y="415">rule-based derived</text>
+    <text class="sublabel" x="640" y="432">columns (19 fields)</text>
+  </g>
+
+  <!-- ====================================================================
+       STAGE 3: CLASSIFY
+       ==================================================================== -->
+  <g>
+    <rect class="box" x="540" y="490" width="200" height="80"/>
+    <text class="label" x="640" y="520" font-weight="bold">llm_enrich.py</text>
+    <text class="sublabel" x="640" y="540">LLM / mock</text>
+    <text class="sublabel" x="640" y="557">trigger refinement</text>
+  </g>
+
+  <!-- arrows: pipeline -> three stages, fan-out like Rainbow's split to V2/V1 -->
+  <path class="arrow" d="M 470 420 C 510 420, 510 280, 540 280"/>
+  <path class="arrow" d="M 470 430 L 540 405"/>
+  <path class="arrow" d="M 470 440 C 510 440, 510 530, 540 530"/>
+
+  <!-- vertical arrows between the three stages to show ordering -->
+  <line class="arrow" x1="640" y1="320" x2="640" y2="365"/>
+  <line class="arrow" x1="640" y1="445" x2="640" y2="490"/>
+
+  <!-- ====================================================================
+       CACHE STORAGE (cylinder), like Rainbow's storage
+       ==================================================================== -->
+  <g>
+    <!-- top ellipse -->
+    <ellipse class="ds" cx="640" cy="650" rx="60" ry="14"/>
+    <!-- body sides -->
+    <path class="ds" d="M 580 650 L 580 700 A 60 14 0 0 0 700 700 L 700 650"/>
+    <!-- bottom ellipse arc -->
+    <path class="ds" d="M 580 700 A 60 14 0 0 0 700 700" fill="none"/>
+    <text class="label" x="640" y="685" font-size="12">trigger_cache</text>
+    <text class="caption" x="640" y="720">disk-cached LLM</text>
+    <text class="caption" x="640" y="736">classifications</text>
+  </g>
+  <line class="arrow-dashed" x1="640" y1="570" x2="640" y2="636"/>
+  <text class="caption" x="690" y="605" text-anchor="start">read/write</text>
+
+  <!-- ====================================================================
+       ENRICHED CORPUS (the central data structure, like Latest Record)
+       ==================================================================== -->
+  <g>
+    <!-- cylinder -->
+    <ellipse class="ds" cx="900" cy="395" rx="80" ry="18"/>
+    <path class="ds" d="M 820 395 L 820 480 A 80 18 0 0 0 980 480 L 980 395"/>
+    <path class="ds" d="M 820 480 A 80 18 0 0 0 980 480" fill="none"/>
+    <text class="label" x="900" y="440" font-weight="bold">Enriched</text>
+    <text class="label" x="900" y="458">Corpus</text>
+    <text class="caption" x="900" y="505">100 rows × 43 cols</text>
+  </g>
+
+  <!-- arrow from classify → enriched corpus -->
+  <path class="arrow" d="M 740 530 C 820 530, 820 450, 820 420"/>
+
+  <!-- ====================================================================
+       FAN-OUT TO 5 ANALYSIS MODULES (right column, like Service Layers)
+       ==================================================================== -->
+  <!-- Task 1: Categorize -->
+  <g>
+    <rect class="box" x="1080" y="100" width="220" height="70"/>
+    <text class="label" x="1190" y="130" font-weight="bold">categorize.py</text>
+    <text class="sublabel" x="1190" y="150">Task 1: categories</text>
+  </g>
+
+  <!-- Task 2: Sentiment -->
+  <g>
+    <rect class="box" x="1080" y="200" width="220" height="70"/>
+    <text class="label" x="1190" y="230" font-weight="bold">sentiment.py</text>
+    <text class="sublabel" x="1190" y="250">Task 2: trends + findings</text>
+  </g>
+
+  <!-- Bonus 1: Customer Health -->
+  <g>
+    <rect class="box" x="1080" y="300" width="220" height="70"/>
+    <text class="label" x="1190" y="330" font-weight="bold">insight_customer_health</text>
+    <text class="sublabel" x="1190" y="350">Bonus #1: scorecard</text>
+  </g>
+
+  <!-- Bonus 2: Feature Gaps -->
+  <g>
+    <rect class="box" x="1080" y="400" width="220" height="70"/>
+    <text class="label" x="1190" y="430" font-weight="bold">insight_feature_gaps</text>
+    <text class="sublabel" x="1190" y="450">Bonus #2: PM backlog</text>
+  </g>
+
+  <!-- Bonus 3: Detect Crisis -->
+  <g>
+    <rect class="box" x="1080" y="500" width="220" height="70"/>
+    <text class="label" x="1190" y="530" font-weight="bold">insight_detect_crisis</text>
+    <text class="sublabel" x="1190" y="550">Bonus #3: incident deep-dive</text>
+  </g>
+
+  <!-- Visualize -->
+  <g>
+    <rect class="box" x="1080" y="600" width="220" height="70"/>
+    <text class="label" x="1190" y="630" font-weight="bold">visualize.py</text>
+    <text class="sublabel" x="1190" y="650">7 deck-ready charts</text>
+  </g>
+
+  <!-- arrows from enriched corpus → all 6 modules -->
+  <path class="arrow" d="M 980 420 C 1030 420, 1030 135, 1080 135"/>
+  <path class="arrow" d="M 980 420 C 1030 420, 1030 235, 1080 235"/>
+  <path class="arrow" d="M 980 420 C 1030 420, 1030 335, 1080 335"/>
+  <path class="arrow" d="M 980 420 L 1080 435"/>
+  <path class="arrow" d="M 980 440 C 1030 440, 1030 535, 1080 535"/>
+  <path class="arrow" d="M 980 460 C 1030 460, 1030 635, 1080 635"/>
+
+  <!-- ====================================================================
+       OUTPUTS (rightmost cylinder, like Versioned Record / Latest Record)
+       ==================================================================== -->
+  <g>
+    <!-- stack of three cylinders to show "many output files" like Rainbow's stacked V1 -->
+    <!-- back cylinder -->
+    <ellipse class="ds" cx="1450" cy="395" rx="42" ry="11"/>
+    <path class="ds" d="M 1408 395 L 1408 450 A 42 11 0 0 0 1492 450 L 1492 395"/>
+    <!-- middle cylinder -->
+    <ellipse class="ds" cx="1440" cy="405" rx="42" ry="11"/>
+    <path class="ds" d="M 1398 405 L 1398 460 A 42 11 0 0 0 1482 460 L 1482 405"/>
+    <!-- front cylinder -->
+    <ellipse class="ds" cx="1430" cy="415" rx="42" ry="11"/>
+    <path class="ds" d="M 1388 415 L 1388 470 A 42 11 0 0 0 1472 470 L 1472 415"/>
+    <path class="ds" d="M 1388 470 A 42 11 0 0 0 1472 470" fill="none"/>
+    <text class="label" x="1430" y="440" font-size="12" font-weight="bold">outputs/</text>
+    <text class="caption" x="1430" y="495">17 CSVs</text>
+    <text class="caption" x="1430" y="510">7 PNGs</text>
+    <text class="caption" x="1430" y="525">2 reports</text>
+  </g>
+
+  <!-- arrows from each analysis module to outputs -->
+  <path class="arrow" d="M 1300 135 C 1370 135, 1370 400, 1388 410"/>
+  <path class="arrow" d="M 1300 235 C 1360 235, 1360 410, 1388 420"/>
+  <path class="arrow" d="M 1300 335 C 1350 335, 1350 420, 1388 425"/>
+  <path class="arrow" d="M 1300 435 L 1388 432"/>
+  <path class="arrow" d="M 1300 535 C 1350 535, 1350 445, 1388 442"/>
+  <path class="arrow" d="M 1300 635 C 1360 635, 1360 460, 1388 455"/>
+
+  <!-- ====================================================================
+       TITLE + SECTION LABELS
+       ==================================================================== -->
+  <text x="700" y="40" font-size="20" font-weight="bold" fill="#111"
+        text-anchor="middle">
+    Transcript Intelligence — System Architecture
+  </text>
+  <text x="700" y="62" font-size="13" fill="#555" text-anchor="middle" font-style="italic">
+    Filesystem-in → 6-stage pipeline → flat artifacts out. Deterministic, cached, 0.4s end-to-end.
+  </text>
+
+  <!-- column captions, like the "Versioned Record" / "Latest Record" notes in Rainbow -->
+  <text x="130" y="200" class="title" text-anchor="middle">Input</text>
+  <text x="380" y="200" class="title" text-anchor="middle">Entry</text>
+  <text x="640" y="200" class="title" text-anchor="middle">Pipeline Stages</text>
+  <text x="900" y="200" class="title" text-anchor="middle">Central Data</text>
+  <text x="1190" y="80" class="title" text-anchor="middle">Analysis &amp; Reporting</text>
+  <text x="1430" y="370" class="title" text-anchor="middle">Artifacts</text>
+
+  <!-- ====================================================================
+       LEGEND
+       ==================================================================== -->
+  <g transform="translate(40, 770)">
+    <text font-size="13" font-weight="bold" fill="#111">Legend</text>
+    <!-- rounded rect = input/client -->
+    <rect class="client" x="0" y="15" width="40" height="20"/>
+    <text x="50" y="30" font-size="12" fill="#222">Input / external source</text>
+    <!-- plain rect = code module -->
+    <rect class="box" x="220" y="15" width="40" height="20"/>
+    <text x="270" y="30" font-size="12" fill="#222">Code module</text>
+    <!-- cylinder = data store -->
+    <g transform="translate(400, 15)">
+      <ellipse class="ds" cx="20" cy="4" rx="20" ry="4"/>
+      <path class="ds" d="M 0 4 L 0 16 A 20 4 0 0 0 40 16 L 40 4"/>
+      <path class="ds" d="M 0 16 A 20 4 0 0 0 40 16" fill="none"/>
+    </g>
+    <text x="450" y="30" font-size="12" fill="#222">Data artifact / store</text>
+    <!-- solid arrow -->
+    <line class="arrow" x1="580" y1="25" x2="630" y2="25"/>
+    <text x="640" y="30" font-size="12" fill="#222">Data flow</text>
+    <!-- dashed arrow -->
+    <line class="arrow-dashed" x1="720" y1="25" x2="770" y2="25"/>
+    <text x="780" y="30" font-size="12" fill="#222">Cache read/write</text>
+  </g>
+</svg>

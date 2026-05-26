@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environments ---
+.venv/
+venv/
+env/
+.env
+.envrc
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Project-specific ---
+# Don't push the raw dataset — it's not ours to redistribute. The pipeline
+# is configured to read from full_data/ but expects you to put it there.
+full_data/
+data/
+dataset/
+*.zip
+
+# Generated artifacts — kept locally, regenerable via `python src/pipeline.py`.
+# We commit the architecture diagram (docs/) but not the analytical outputs.
+outputs/
+!outputs/.gitkeep

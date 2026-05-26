@@ -192,7 +192,7 @@ materialized field; every insight module becomes an API endpoint.
 
 For Rubrik:
 
-- **Slide deck** — `docs/transcript_intelligence.pptx` (also in this repo)
+- **Slide deck** — `/transcript_intelligence.pptx` (also in this repo)
 - **Code repository** — this repo
 - **Demo video** — recorded walkthrough showing the pipeline running and
   the visualizations
